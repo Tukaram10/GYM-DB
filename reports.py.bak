@@ -1,0 +1,14 @@
+import csv
+from db import get_connection
+
+def report_screen():
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("SELECT * FROM members")
+    rows = cur.fetchall()
+    conn.close()
+
+    with open("members_report.csv","w",newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["ID","Name","Age","Mobile","Plan","Join","Expiry"])
+        writer.writerows(rows)

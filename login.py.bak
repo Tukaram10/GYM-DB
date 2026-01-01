@@ -1,0 +1,32 @@
+import tkinter as tk
+from tkinter import messagebox
+from db import get_connection
+
+def login(root):
+    def authenticate():
+        conn = get_connection()
+        cur = conn.cursor()
+        cur.execute(
+            "SELECT role FROM users WHERE username=%s AND password=%s",
+            (user.get(), pwd.get())
+        )
+        row = cur.fetchone()
+        conn.close()
+
+        if row:
+            root.destroy()
+            from dashboard import dashboard
+            dashboard(row[0])
+        else:
+            messagebox.showerror("Error","Invalid Login")
+
+    root.title("GYM Login")
+    tk.Label(root,text="Username").pack()
+    user = tk.Entry(root)
+    user.pack()
+
+    tk.Label(root,text="Password").pack()
+    pwd = tk.Entry(root, show="*")
+    pwd.pack()
+
+    tk.Button(root,text="Login",command=authenticate).pack(pady=10)

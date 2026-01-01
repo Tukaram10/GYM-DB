@@ -1,0 +1,13 @@
+from db import get_connection
+from datetime import date, timedelta
+
+def payment_screen():
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("""
+        UPDATE members
+        SET expiry_date = expiry_date + INTERVAL '30 days'
+        WHERE member_id = %s
+    """,(1,))
+    conn.commit()
+    conn.close()
